@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnFlow Pro - AI Study Planner & Flashcards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>LearnFlow<span class="pro-badge">PRO</span></span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="#" class="nav-link"><i class="fas fa-calendar-alt"></i> Study Plan</a>
+                    <a href="#" class="nav-link"><i class="fas fa-layer-group"></i> Flashcards</a>
+                    <a href="#" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a>
+                    <a href="#" class="nav-link premium"><i class="fas fa-crown"></i> Premium</a>
+                </div>
+                
+                <div class="user-actions">
+                    <div class="notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=4361ee&color=fff" alt="User">
+                        </div>
+                        <span class="user-name">John Doe</span>
+                        <i class="fas fa-chevron-down"></i>
+                        
+                        <div class="dropdown-menu">
+                            <a href="#"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" id="upgradeBtn"><i class="fas fa-crown"></i> Upgrade Plan</a>
+                            <div class="divider"></div>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>LearnFlow<span class="pro-badge">PRO</span></span>
+            </div>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-links">
+            <a href="#" class="sidebar-link active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-calendar-alt"></i> Study Plan</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-layer-group"></i> Flashcards</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="#" class="sidebar-link premium"><i class="fas fa-crown"></i> Premium</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+            <a href="#" class="sidebar-link" id="mobileUpgradeBtn"><i class="fas fa-crown"></i> Upgrade Plan</a>
+            <a href="#" class="sidebar-link" id="mobileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-plus-circle"></i> Quick Actions</h3>
+                    <button class="btn btn-primary btn-block" id="addMaterialBtn">
+                        <i class="fas fa-plus"></i> Add Material
+                    </button>
+                    <button class="btn btn-secondary btn-block" id="generatePlanBtn">
+                        <i class="fas fa-robot"></i> AI Study Plan
+                    </button>
+                    <button class="btn btn-success btn-block" id="createFlashcardsBtn">
+                        <i class="fas fa-layer-group"></i> Create Flashcards
+                    </button>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> Upload Area</h3>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-file-upload"></i>
+                        <p>Drag & drop files or click to upload</p>
+                        <small>Supports: Images, PDF, DOC, TXT</small>
+                        <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.doc,.docx,.ppt,.pptx">
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-history"></i> Recent Materials</h3>
+                    <div class="recent-items">
+                        <div class="recent-item">
+                            <div class="item-icon pdf">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Biology Notes.pdf</h4>
+                                <p>2 days ago • 15 flashcards</p>
+                            </div>
+                        </div>
+                        <div class="recent-item">
+                            <div class="item-icon image">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Chemistry Diagram</h4>
+                                <p>3 days ago • Study plan created</p>
+                            </div>
+                        </div>
+                        <div class="recent-item">
+                            <div class="item-icon text">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="item-info">
+                                <h4>Spanish Vocabulary</h4>
+                                <p>1 week ago • 45 flashcards</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section premium-promo">
+                    <h3><i class="fas fa-crown"></i> Upgrade to Premium</h3>
+                    <p>Unlock AI-powered study plans, unlimited flashcards, and advanced analytics</p>
+                    <button class="btn btn-premium btn-block" id="sidebarUpgradeBtn">
+                        <i class="fas fa-bolt"></i> Upgrade Now
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Panel -->
+            <div class="main-panel">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-content">
+                        <h1>Welcome back, John!</h1>
+                        <p>You have 3 study sessions planned for today. Let's make progress!</p>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>15</h3>
+                                <p>Active Subjects</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>87%</h3>
+                                <p>Completion Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>24</h3>
+                                <p>Day Streak</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Study Plan Section -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Today's Study Plan</h2>
+                        <button class="btn btn-sm btn-outline">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                    
+                    <div class="study-plan">
+                        <div class="plan-item completed">
+                            <div class="plan-checkbox checked">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="plan-content">
+                                <h4>Review Biology Flashcards</h4>
+                                <p>Cell structure and functions (30 cards)</p>
+                                <div class="plan-tags">
+                                    <span class="tag biology">Biology</span>
+                                    <span class="tag time"><i class="far fa-clock"></i> 9:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="plan-actions">
+                                <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="plan-item current">
+                            <div class="plan-checkbox">
+                                <div class="pulse"></div>
+                            </div>
+                            <div class="plan-content">
+                                <h4>Math Practice Problems</h4>
+                                <p>Calculus derivatives and integrals (20 problems)</p>
+                                <div class="plan-tags">
+                                    <span class="tag math">Mathematics</span>
+                                    <span class="tag time"><i class="far fa-clock"></i> NOW</span>
+                                </div>
+                            </div>
+                            <div class="plan-actions">
+                                <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="plan-item">
+                            <div class="plan-checkbox"></div>
+                            <div class="plan-content">
+                                <h4>History Reading</h4>
+                                <p>World War II - Chapter 4 (30 minutes)</p>
+                                <div class="plan-tags">
+                                    <span class="tag history">History</span>
+                                    <span class="tag time"><i class="far fa-clock"></i> 3:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="plan-actions">
+                                <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Flashcards Section -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-layer-group"></i> Practice Flashcards</h2>
+                        <div class="card-nav">
+                            <button class="btn btn-sm btn-outline" id="prevCardBtn">
+                                <i class="fas fa-chevron-left"></i> Prev
+                            </button>
+                            <span class="card-counter">Card 1 of 12</span>
+                            <button class="btn btn-sm btn-outline" id="nextCardBtn">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard">
+                            <div class="flashcard-front">
+                                <div class="flashcard-label">FRONT</div>
+                                <h3>What is the process by which plants convert sunlight into energy?</h3>
+                                <p class="hint">Hint: Starts with 'P'</p>
+                                <button class="btn btn-outline flip-btn">
+                                    <i class="fas fa-sync-alt"></i> Flip to answer
+                                </button>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="flashcard-label">BACK</div>
+                                <h3>Photosynthesis</h3>
+                                <p>Photosynthesis is the process used by plants, algae and certain bacteria to harness energy from sunlight and turn it into chemical energy.</p>
+                                <div class="card-rating">
+                                    <p>How well did you know this?</p>
+                                    <div class="rating-buttons">
+                                        <button class="rate-btn poor" data-rating="1">Poor</button>
+                                        <button class="rate-btn fair" data-rating="2">Fair</button>
+                                        <button class="rate-btn good" data-rating="3">Good</button>
+                                        <button class="rate-btn excellent" data-rating="4">Excellent</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="deck-progress">
+                        <div class="progress-info">
+                            <span>Deck Progress</span>
+                            <span>25% Complete</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Account Status Section -->
+                <section class="panel account-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-user-shield"></i> Account Status</h2>
+                        <span class="badge free">FREE PLAN</span>
+                    </div>
+                    
+                    <div class="account-status">
+                        <div class="status-info">
+                            <div class="status-item">
+                                <i class="fas fa-layer-group"></i>
+                                <div>
+                                    <h4>Flashcards Used</h4>
+                                    <p>120 / 200 (Free Limit)</p>
+                                </div>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-robot"></i>
+                                <div>
+                                    <h4>AI Study Plans</h4>
+                                    <p>3 / 5 (Free Limit)</p>
+                                </div>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div>
+                                    <h4>Storage Used</h4>
+                                    <p>45MB / 100MB</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="upgrade-cta">
+                            <h3>Upgrade to Premium</h3>
+                            <p>Get unlimited flashcards, AI-powered study plans, and 10GB storage</p>
+                            <button class="btn btn-premium" id="upgradeCtaBtn">
+                                <i class="fas fa-crown"></i> Upgrade Now - $9.99/month
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Add Material Modal -->
+    <div class="modal" id="addMaterialModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> Add Learning Material</h2>
+                <button class="close-modal" id="closeMaterialModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="materialTitle"><i class="fas fa-heading"></i> Title *</label>
+                    <input type="text" id="materialTitle" placeholder="Enter material title">
+                </div>
+                <div class="form-group">
+                    <label for="materialSubject"><i class="fas fa-book"></i> Subject *</label>
+                    <select id="materialSubject">
+                        <option value="">Select a subject</option>
+                        <option value="biology">Biology</option>
+                        <option value="math">Mathematics</option>
+                        <option value="history">History</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="physics">Physics</option>
+                        <option value="language">Language</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="materialType"><i class="fas fa-file"></i> Type</label>
+                    <select id="materialType">
+                        <option value="text">Text/Notes</option>
+                        <option value="image">Image</option>
+                        <option value="pdf">PDF Document</option>
+                        <option value="presentation">Presentation</option>
+                        <option value="link">Web Link</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="materialDescription"><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="materialDescription" rows="3" placeholder="Describe what you want to learn from this material..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelMaterialBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveMaterialBtn">Save Material</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up / Login Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h2 id="authModalTitle">Create Account</h2>
+                <button class="close-modal" id="closeAuthModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="signup">Sign Up</button>
+                    <button class="auth-tab" data-tab="login">Login</button>
+                </div>
+                
+                <div class="auth-form active" id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="signupName" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="termsCheckbox">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="signupBtn">Create Account</button>
+                    <p class="auth-divider">or sign up with</p>
+                    <div class="social-auth">
+                        <button class="btn btn-social google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button class="btn btn-social github">
+                            <i class="fab fa-github"></i> GitHub
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                    </div>
+                    <div class="form-group remember-forgot">
+                        <label>
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="loginBtn">Login</button>
+                    <p class="auth-divider">or login with</p>
+                    <div class="social-auth">
+                        <button class="btn btn-social google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button class="btn btn-social github">
+                            <i class="fab fa-github"></i> GitHub
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-crown"></i> Upgrade to Premium</h2>
+                <button class="close-modal" id="closePaymentModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pricing-plans">
+                    <div class="pricing-plan selected">
+                        <div class="plan-header">
+                            <h3>Monthly</h3>
+                            <div class="plan-price">
+                                <span class="price">$9.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Unlimited Flashcards</li>
+                            <li><i class="fas fa-check"></i> AI Study Plans</li>
+                            <li><i class="fas fa-check"></i> 10GB Storage</li>
+                            <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <button class="btn btn-premium btn-block select-plan" data-plan="monthly">
+                            Select Monthly Plan
+                        </button>
+                    </div>
+                    
+                    <div class="pricing-plan">
+                        <div class="plan-header">
+                            <div class="popular-badge">MOST POPULAR</div>
+                            <h3>Yearly</h3>
+                            <div class="plan-price">
+                                <span class="price">$99.99</span>
+                                <span class="period">/year</span>
+                            </div>
+                            <p class="savings">Save 16% ($20/year)</p>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Everything in Monthly</li>
+                            <li><i class="fas fa-check"></i> Free 30-day trial</li>
+                            <li><i class="fas fa-check"></i> Exclusive Content</li>
+                            <li><i class="fas fa-check"></i> Early Access to Features</li>
+                        </ul>
+                        <button class="btn btn-premium btn-block select-plan" data-plan="yearly">
+                            Select Yearly Plan
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="payment-form">
+                    <h3><i class="fas fa-credit-card"></i> Payment Details</h3>
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <div class="card-input">
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cardExpiry">Expiry Date</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCVC">CVC</label>
+                            <input type="text" id="cardCVC" placeholder="123">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="saveCard">
+                            Save card for future payments
+                        </label>
+                    </div>
+                    <div class="payment-total">
+                        <div class="total-item">
+                            <span>Monthly Plan</span>
+                            <span>$9.99</span>
+                        </div>
+                        <div class="total-item">
+                            <span>Tax</span>
+                            <span>$0.80</span>
+                        </div>
+                        <div class="total-item total">
+                            <span>Total Due Today</span>
+                            <span class="total-price">$10.79</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success btn-block" id="confirmPaymentBtn">
+                        <i class="fas fa-lock"></i> Pay $10.79 & Upgrade
+                    </button>
+                    <p class="secure-note">
+                        <i class="fas fa-shield-alt"></i> Your payment is secure and encrypted
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                        <span>LearnFlow<span class="pro-badge">PRO</span></span>
+                    </div>
+                    <p>AI-powered study platform combining Notion organization with Quizlet learning tools.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Use Cases</a>
+                    <a href="#">Updates</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LearnFlow Pro. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    
+    <!-- Our Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
